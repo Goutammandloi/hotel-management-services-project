@@ -1,0 +1,33 @@
+server:
+  port: 9091
+
+spring:
+  application:
+    name: propertyservice
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/propertyservice
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+
+cloud:
+  aws:
+    region:
+      static: ap-south-1   # Replace with your AWS region
+      auto: false
+    stack:
+      auto: false
+    credentials:
+      access-key: AKIARTHBXSCI3ZDSEBWY      # Recommended: use env vars
+      secret-key: YYsOUgV7rWRsVGWgd5CGElcaTCyBamsAqZtjJ1PS
+    s3:
+      bucket: learning-photo-upload-inspringboot              # Replace with your bucket

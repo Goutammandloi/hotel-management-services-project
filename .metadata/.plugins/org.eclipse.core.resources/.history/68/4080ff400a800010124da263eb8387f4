@@ -1,0 +1,17 @@
+package com.propertyservice.service;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.propertyservice.config.AwsS3Config;
+
+@Service
+public class S3Service {
+
+	@Autowired
+	private AwsS3Config awsS3;
+
+    @Value("${aws.s3.bucket-name}")
+    private String bucketName;
+
+}
