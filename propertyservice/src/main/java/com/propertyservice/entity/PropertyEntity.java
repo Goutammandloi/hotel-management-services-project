@@ -37,25 +37,21 @@ public class PropertyEntity {
 	@Column(name="number_of_guests_allowed")
 	private int numberOfGuestAllowed;
 	
-	@ManyToOne
-	@JoinColumn(name = "area_id")
-	private AreaEntity area;
 	
 	@ManyToOne
 	@JoinColumn(name = "city_id")
 	private CityEntity city;
 	
 	@ManyToOne
+	@JoinColumn(name = "area_id")
+	private AreaEntity area;
+	
+	@ManyToOne
 	@JoinColumn(name = "state_id")
 	private StateEntity state;
-	
 	@OneToMany(mappedBy = "property", cascade = CascadeType.ALL, orphanRemoval = true)
 	@JsonManagedReference
     private List<RoomsEntity> rooms = new ArrayList<>();
-	
-	public List<RoomsEntity> getRooms() {
-		return rooms;
-	}
 
 	public long getId() {
 		return id;
@@ -129,9 +125,14 @@ public class PropertyEntity {
 		this.state = state;
 	}
 
+	public List<RoomsEntity> getRooms() {
+		return rooms;
+	}
+
 	public void setRooms(List<RoomsEntity> rooms) {
 		this.rooms = rooms;
 	}
 	
+
 	
 }

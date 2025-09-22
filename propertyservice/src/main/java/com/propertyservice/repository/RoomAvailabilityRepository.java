@@ -9,5 +9,5 @@ import com.propertyservice.entity.RoomAvailabilityEntity;
 @Repository
 public interface RoomAvailabilityRepository extends JpaRepository<RoomAvailabilityEntity, Long> {
 
-	public List<RoomAvailabilityRepository> findByRoomId(long id);
+	public List<RoomAvailabilityEntity> findByRoomId(long roomId);
 }

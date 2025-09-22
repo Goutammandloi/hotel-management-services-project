@@ -2,6 +2,8 @@ package com.propertyservice.entity;
 
 import java.time.LocalDate;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -12,6 +14,7 @@ import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "room_availability")
+
 public class RoomAvailabilityEntity {
 
     @Id
@@ -24,6 +27,7 @@ public class RoomAvailabilityEntity {
 
     @ManyToOne
     @JoinColumn(name = "room_id")
+    @JsonBackReference
     private RoomsEntity   room;
 
 	public long getId() {

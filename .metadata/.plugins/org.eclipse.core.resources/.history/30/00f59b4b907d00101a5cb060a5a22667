@@ -1,9 +1,0 @@
-package com.propertyservice.repository;
-
-import org.springframework.data.jpa.repository.JpaRepository;
-
-import com.propertyservice.entity.StateEntity;
-
-public interface StateRepository extends JpaRepository<StateEntity, Long>  {
-	StateEntity findByName(String name);
-}

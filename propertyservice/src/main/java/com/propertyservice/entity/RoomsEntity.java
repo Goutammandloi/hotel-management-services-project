@@ -1,7 +1,12 @@
 package com.propertyservice.entity;
 
-import com.fasterxml.jackson.annotation.JsonBackReference;
+import java.util.ArrayList;
+import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
+
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -9,6 +14,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
 @Entity
@@ -21,15 +27,25 @@ public class RoomsEntity {
     private long id;
 
     private String roomType;
-
-    @Column(name = "base_price")
-    private double basePrice;
-
+    
     @ManyToOne
     @JoinColumn(name = "property_id")
     @JsonBackReference
     private PropertyEntity property;
 
+    @OneToMany(mappedBy = "room", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonManagedReference
+    private List<RoomAvailabilityEntity> availabilities = new ArrayList<>();
+
+
+    public List<RoomAvailabilityEntity> getAvailabilities() {
+		return availabilities;
+	}
+
+	public void setAvailabilities(List<RoomAvailabilityEntity> availabilities) {
+		this.availabilities = availabilities;
+	}
+	
 	public long getId() {
 		return id;
 	}
@@ -44,14 +60,6 @@ public class RoomsEntity {
 
 	public void setRoomType(String roomType) {
 		this.roomType = roomType;
-	}
-
-	public double getBasePrice() {
-		return basePrice;
-	}
-
-	public void setBasePrice(double basePrice) {
-		this.basePrice = basePrice;
 	}
 
 	public PropertyEntity getProperty() {

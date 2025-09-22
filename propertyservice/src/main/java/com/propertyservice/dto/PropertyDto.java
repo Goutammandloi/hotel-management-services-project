@@ -14,7 +14,8 @@ public class PropertyDto {
 	private String state;
 	
 	private List<RoomsDto> rooms;
-	private List<String> imageUrls;
+	private List<String> Url;
+	
 	public long getId() {
 		return id;
 	}
@@ -69,18 +70,20 @@ public class PropertyDto {
 	public void setState(String state) {
 		this.state = state;
 	}
+
+	
 	public List<RoomsDto> getRooms() {
 		return rooms;
 	}
 	public void setRooms(List<RoomsDto> rooms) {
 		this.rooms = rooms;
 	}
-	public List<String> getImageUrls() {
-		return imageUrls;
+	public List<String> getUrl() {
+		return Url;
 	}
-	public void setImageUrls(List<String> imageUrls) {
-		this.imageUrls = imageUrls;
+	public void setUrl(List<String> url) {
+		Url = url;
 	}
-	
-
 }
+
+	

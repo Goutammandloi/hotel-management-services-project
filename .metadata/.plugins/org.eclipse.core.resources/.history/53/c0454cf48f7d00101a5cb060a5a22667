@@ -1,4 +1,0 @@
-package com.propertyservice.repository;
-
-public interface PropertyRepository extends JpaRepository<Property, Long> {
-}

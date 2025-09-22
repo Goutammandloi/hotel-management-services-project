@@ -1,9 +1,12 @@
 package com.propertyservice.dto;
 
+import java.util.List;
+
 public class RoomsDto {
 	private long id;
 	private String roomType;
-	private double basePrice;
+	private List<RoomAvailibilityDto> availabilities;
+	
 	public long getId() {
 		return id;
 	}
@@ -16,11 +19,11 @@ public class RoomsDto {
 	public void setRoomType(String roomType) {
 		this.roomType = roomType;
 	}
-	public double getBasePrice() {
-		return basePrice;
+	public List<RoomAvailibilityDto> getAvailabilities() {
+		return availabilities;
 	}
-	public void setBasePrice(double basePrice) {
-		this.basePrice = basePrice;
+	public void setAvailabilities(List<RoomAvailibilityDto> availabilities) {
+		this.availabilities = availabilities;
 	}
-
+	
 }
